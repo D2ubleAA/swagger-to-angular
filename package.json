@@ -1,6 +1,6 @@
 {
   "name": "swagger-to-angular",
-  "version": "1.1.13",
+  "version": "1.2.0",
   "description": "Generate Angular HttpClient services and unit tests from Swagger 2 and OpenAPI 3 files in JSON or YAML.",
   "license": "ISC",
   "author": "AlexGF (https://github.com/D2ubleAA)",
@@ -35,8 +35,8 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test test/cli.test.cjs && npm run test:integration",
-    "test:integration": "node test/integration.cjs",
+    "test": "node --test test/cli.test.cjs test/modern.test.cjs && npm run test:integration",
+    "test:integration": "node test/integration.cjs && node test/modern.cjs",
     "test:pack": "node test/pack.cjs"
   },
   "dependencies": {
@@ -49,9 +49,10 @@
     "@angular/core": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
     "@types/jasmine": "^5.1.15",
+    "@types/node": "^24.19.5",
+    "jsdom": "^28.1.0",
     "rxjs": "^7.8.2",
     "typescript": "~6.0.3",
-    "vitest": "^4.1.12",
-    "jsdom": "^28.1.0"
+    "vitest": "^4.1.12"
   }
 }

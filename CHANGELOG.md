@@ -4,6 +4,23 @@ Changes follow [Semantic Versioning](https://semver.org/). Dates are in UTC.
 The 2023 entries summarize the notes distributed on npm. No source history
 before the recovered npm archive is implied.
 
+## [1.2.0] — 2026-12-29
+
+### Added
+
+- `--typed` generates exported TypeScript request and success-response types. It follows local references and understands arrays, required keys, enums, composition, nullability and read-only or write-only fields.
+- `--vitest` emits tests with Angular HTTP providers and explicit Vitest imports. It implies `--test`.
+- `--check` reports missing or outdated files without writing. `--dry-run` lists expected output. `--base-url` sets the server for one invocation.
+- `-v` and `--version` print the installed generator version.
+
+### Upgrading from 1.1.13
+
+No command changes are required. The test suite compares default output for both bundled specs to the published 1.1.13 package byte for byte. The existing `-t` flag still emits Jasmine-compatible tests.
+
+Opt into `--typed` in a clean output directory first. Required request bodies and inherited parameters become required arguments in this mode. Observable values now reflect documented success schemas, with `unknown` for unresolved shapes and `void` for 204 or 205 responses. Compile the consuming app and review the diff before adopting the stricter types.
+
+[1.2.0]: https://github.com/D2ubleAA/swagger-to-angular/compare/v1.1.13...v1.2.0
+
 ## [1.1.13] — 2026-12-29
 
 ### Fixed
