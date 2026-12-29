@@ -1,8 +1,9 @@
 # swagger-to-angular
 
-[![npm version](https://img.shields.io/npm/v/swagger-to-angular)](https://www.npmjs.com/package/swagger-to-angular)
-[![Tests](https://github.com/D2ubleAA/swagger-to-angular/actions/workflows/test.yml/badge.svg)](https://github.com/D2ubleAA/swagger-to-angular/actions/workflows/test.yml)
-[![ISC license](https://img.shields.io/badge/license-ISC-blue.svg)](./LICENSE)
+[![Version](https://img.shields.io/npm/v/swagger-to-angular.svg?label=version&color=2563eb)](https://www.npmjs.com/package/swagger-to-angular)
+[![Monthly npm downloads](https://img.shields.io/npm/dm/swagger-to-angular.svg?label=downloads&color=0f766e)](https://www.npmjs.com/package/swagger-to-angular)
+[![Tests](https://img.shields.io/github/actions/workflow/status/D2ubleAA/swagger-to-angular/test.yml?branch=main&label=tests)](https://github.com/D2ubleAA/swagger-to-angular/actions/workflows/test.yml)
+[![ISC license](https://img.shields.io/npm/l/swagger-to-angular.svg?label=license&color=6554c0)](https://github.com/D2ubleAA/swagger-to-angular/blob/main/LICENSE)
 
 Turn a local **Swagger 2** or **OpenAPI 3** document into injectable Angular services that use HttpClient. Each operation gets its own file, named export and optional Angular test. The generated code runs without the generator.
 
@@ -11,7 +12,7 @@ Turn a local **Swagger 2** or **OpenAPI 3** document into injectable Angular ser
 Use an Angular project with HttpClient configured. For standalone apps, register `provideHttpClient()` in your application providers.
 
 ```sh
-npm install --save-dev swagger-to-angular@1.2.0
+npm install --save-dev swagger-to-angular@1.3.0
 npx swagger-to-angular -i node_modules/swagger-to-angular/examples/projects.yaml -o src/api -t
 ```
 
@@ -70,6 +71,17 @@ npx swagger-to-angular -i api.yaml -o src/api --typed --check
 
 Both commands leave the working tree unchanged. `--check` ignores CRLF differences and extra files, and exits with status 1 when an expected file is missing or stale. To target a staging server, include the same `--base-url https://staging.example.com/v1` in both generation and verification.
 
+### Catch removed operations
+
+Use one output directory per API. Opt into tracking by generating the current contract with `--manifest` **before** deleting or renaming an operation. Commit the generated files and `.swagger-to-angular.json` together.
+
+```sh
+npx swagger-to-angular -i api.yaml -o src/api --typed --vitest --manifest
+npx swagger-to-angular -i api.yaml -o src/api --typed --vitest --check-strict
+```
+
+Strict verification is read-only and exits with 1 on missing, changed or obsolete outputs. If old services remain, both tracking and strict verification list them for manual review. Move or remove obsolete files yourself, then regenerate with `--manifest`. The generator never deletes files. Extra files outside the manifest are ignored.
+
 ## CLI
 
 | Option | Meaning |
@@ -82,6 +94,8 @@ Both commands leave the working tree unchanged. `--check` ignores CRLF differenc
 | `--base-url` | Override servers with a URL or path without a query or fragment |
 | `--dry-run` | List files without writing |
 | `--check` | Verify existing files without writing |
+| `--manifest` | Record generated file names. Combine with `--check` for strict verification |
+| `--check-strict` | Check files against the contract and the previous manifest without writing |
 | `-v`, `--version` | Show the generator version |
 | `-h`, `--help` | Print help |
 
