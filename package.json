@@ -1,24 +1,57 @@
 {
   "name": "swagger-to-angular",
-  "version": "1.1.12",
-  "description": "Simple library for generating Angular services from a Swagger/OpenAPI yaml/json definition file. ",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "version": "1.1.13",
+  "description": "Generate Angular HttpClient services and unit tests from Swagger 2 and OpenAPI 3 files in JSON or YAML.",
+  "license": "ISC",
+  "author": "AlexGF (https://github.com/D2ubleAA)",
+  "homepage": "https://github.com/D2ubleAA/swagger-to-angular#readme",
+  "bugs": {
+    "url": "https://github.com/D2ubleAA/swagger-to-angular/issues"
   },
-  "bin": {
-    "swagger-to-angular": "./index.js"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/D2ubleAA/swagger-to-angular.git"
   },
   "keywords": [
     "angular",
-    "swagger",
+    "httpclient",
     "openapi",
-    "services",
-    "generator"
+    "swagger",
+    "typescript",
+    "angular-services",
+    "codegen",
+    "cli",
+    "yaml",
+    "rest-client"
   ],
+  "main": "index.js",
+  "bin": {
+    "swagger-to-angular": "index.js"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "examples",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.cjs && npm run test:integration",
+    "test:integration": "node test/integration.cjs",
+    "test:pack": "node test/pack.cjs"
+  },
   "dependencies": {
     "js-yaml": "^4.1.0"
   },
-  "author": "AlexGF",
-  "license": "ISC"
+  "devDependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@types/jasmine": "^5.1.15",
+    "rxjs": "^7.8.2",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.12",
+    "jsdom": "^28.1.0"
+  }
 }
