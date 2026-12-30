@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+
+const fs = require('fs');
+const path = require('path');
+const CodeGen = require('swagger-js-codegen').CodeGen;
+const yaml = require('js-yaml');
+
+// Define help information
+const helpInfo = `
+Usage: swagger-to-angular [options] <swaggerfile> <projectfolder>
+
+Options:
+  -h, --help    output usage information
+
+Arguments:
+  swaggerfile   Path to your Swagger or OpenAPI definition file (.json or .yaml).
+  projectfolder Path to your Angular project where the services will be created.
+`;
+
+// Check for help flag
+if (process.argv.length < 3 || ['-h', '--help'].includes(process.argv[2])) {
+    console.log(helpInfo);
+    process.exit(0);
+}
+
+// Get input parameters
+const swaggerFile = process.argv[2];
+const projectFolder = process.argv[3];
+
+// Read Swagger file (JSON or YAML)
+let swagger;
+const swaggerData = fs.readFileSync(swaggerFile, 'utf-8');
+if (path.extname(swaggerFile) === '.json') {
+    swagger = JSON.parse(swaggerData);
+} else if (path.extname(swaggerFile) === '.yaml') {
+    swagger = yaml.load(swaggerData);
+} else {
+    console.error('Unknown file format. Please provide a .json or .yaml file.');
+    process.exit(1);
+}
+
+// Get the base URL from the Swagger/OpenAPI file
+let baseUrl;
+if (swagger.swagger) { // Swagger 2.0
+    baseUrl = swagger.host + (swagger.basePath || '');
+} else if (swagger.openapi) { // OpenAPI 3.0+
+    baseUrl = swagger.servers[0].url;
+} else {
+    console.error('Unable to determine Swagger/OpenAPI version. Please make sure your definition file is correctly formatted.');
+    process.exit(1);
+}
+
+// Define the base service
+const baseService = `
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+@Injectable({
+  providedIn: 'root'
+})
+export class BaseService {
+  protected baseUrl: string;
+
+  constructor(protected http: HttpClient, baseUrl: string) {
+    this.baseUrl = baseUrl;
+  }
+}
+`;
+
+// Save the base service
+fs.writeFileSync(path.join(projectFolder, 'base.service.ts'), baseService);
+
+// Generate services from Swagger
+Object.keys(swagger.paths).forEach(endpoint => {
+    Object.keys(swagger.paths[endpoint]).forEach(method => {
+        const operation = swagger.paths[endpoint][method];
+        const operationId = operation.operationId;
+
+        // Get operation parameters
+        let parameters = '';
+        if (operation.parameters && operation.parameters.length > 0) {
+            parameters = operation.parameters.map(param => `${param.name}: ${param.type}`).join(', ');
+        }
+
+        // Generate service
+        const service = `
+import { Injectable } from '@angular/core';
+import { BaseService } from './base.service';
+@Injectable({
+  providedIn: 'root'
+})
+export class ${operationId}Service extends BaseService {
+  constructor(http: HttpClient) {
+    super(http, '${baseUrl}');
+  }
+  ${method}(${parameters}) {
+    const url = this.baseUrl + '${endpoint}';
+    return this.http.${method}(url, {params: {${parameters}}});
+  }
+}
+`;
+
+        // Save the service
+        fs.writeFileSync(path.join(projectFolder, `${operationId}.service.ts`), service);
+    });
+});
+
+console.log('Services generated successfully.');
+
