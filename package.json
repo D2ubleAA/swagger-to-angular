@@ -1,0 +1,25 @@
+{
+  "name": "swagger-to-angular",
+  "version": "1.1.2",
+  "description": "Simple library for generating Angular services from a Swagger/OpenAPI yaml/json definition file. ",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bin": {
+    "swagger-to-angular": "./index.js"
+  },
+  "keywords": [
+    "angular",
+    "swagger",
+    "openapi",
+    "services",
+    "generator"
+  ],
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "swagger-js-codegen": "^1.13.0"
+  },
+  "author": "AlexGF",
+  "license": "ISC"
+}
