@@ -4,6 +4,11 @@ Changes follow [Semantic Versioning](https://semver.org/). Dates are in UTC.
 The 2023 entries summarize the notes distributed on npm. No source history
 before the recovered npm archive is implied.
 
+## Unreleased
+
+- Read JSON files without any runtime dependencies. Standard installs still include `js-yaml` for `.yaml` and `.yml` files.
+- Update the Angular test environment to jsdom 31 and the Jasmine 7 type definitions.
+
 ## 1.3.0 — 2026-12-29
 
 - Track generated files with --manifest and detect stale outputs with --check-strict. Keep existing generation and --check behavior unchanged by default. Update js-yaml and Vitest.
