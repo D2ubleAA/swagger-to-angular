@@ -1,7 +1,8 @@
 {
   "name": "swagger-to-angular",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Generate Angular HttpClient services and unit tests from Swagger 2 and OpenAPI 3 files in JSON or YAML.",
+  "funding": "https://github.com/sponsors/D2ubleAA",
   "license": "ISC",
   "author": "AlexGF (https://github.com/D2ubleAA)",
   "homepage": "https://github.com/D2ubleAA/swagger-to-angular#readme",
